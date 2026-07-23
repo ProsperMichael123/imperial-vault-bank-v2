@@ -14,7 +14,13 @@ import Profile from './pages/Profile'
 import Activity from './pages/Activity'
 import Withdraw from './pages/Withdraw'
 import Services from './pages/Services'
-
+import ProtectedRoute from './components/ProtectedRoute'
+import AdminRoute from './components/AdminRoute'
+import AdminDashboard from './pages/AdminDashboard'
+import Markets from './pages/Markets'
+import Insights from './pages/Insights'
+import ComingSoon from './pages/ComingSoon'
+import DashboardGuide from './pages/DashboardGuide'
 
 function App() {
   const location = useLocation()
@@ -44,13 +50,19 @@ function App() {
           <Route path="/signup" element={<Signup />} />
           <Route path="/captcha" element={<Captcha />} />
           <Route path="/dashboard" element={<Dashboard />} />
-          <Route path="/dashboard/deposit" element={<Deposit />} />
-          <Route path="/dashboard/investment" element={<Investment />} />
-          <Route path="/dashboard/portfolio" element={<Portfolio />} />
-          <Route path="/dashboard/profile" element={<Profile />} />
-          <Route path="/dashboard/activity" element={<Activity />} />
-          <Route path="/dashboard/withdraw" element={<Withdraw />} />
+          <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
+          <Route path="/dashboard/investment" element={<ProtectedRoute><Investment /></ProtectedRoute>} />
+          <Route path="/dashboard/portfolio" element={<ProtectedRoute><Portfolio /></ProtectedRoute>} />
+          <Route path="/dashboard/deposit" element={<ProtectedRoute><Deposit /></ProtectedRoute>} />
+          <Route path="/dashboard/withdraw" element={<ProtectedRoute><Withdraw /></ProtectedRoute>} />
+          <Route path="/dashboard/activity" element={<ProtectedRoute><Activity /></ProtectedRoute>} />
+          <Route path="/dashboard/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
           <Route path="/services" element={<Services />} />
+          <Route path="/admin" element={<AdminRoute><AdminDashboard /></AdminRoute>} />
+          <Route path="/markets" element={<Markets />} />
+          <Route path="/insights" element={<Insights />} />
+          <Route path="/coming-soon" element={<ComingSoon />} />
+          <Route path="/dashboard/guide" element={<ProtectedRoute><DashboardGuide /></ProtectedRoute>} />
         </Routes>
       </motion.div>
     </>

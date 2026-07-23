@@ -3,36 +3,35 @@ import DashboardNavbar from '../components/dashboard/DashboardNavbar'
 import { usePortfolio } from '../context/PortfolioContext'
 
 const options = [
-  
   {
     id: "real-estate", name: "Real Estate", icon: "🏢", color: "bg-amber-500",
     desc: "Fractional ownership in commercial and residential properties across major markets.",
-    returnRate: 0.10, returns: "8 - 12% / yr", risk: "Moderate", riskScore: 45, minInvest: 500,
+    returnRate: 0.10, returns: "20 - 28% / yr", risk: "Moderate", riskScore: 45, minInvest: 500,
   },
   {
     id: "stocks", name: "Stocks & Equities", icon: "📈", color: "bg-emerald-500",
     desc: "Direct access to global equity markets, from blue-chip to growth stocks.",
-    returnRate: 0.105, returns: "6 - 15% / yr", risk: "Moderate - High", riskScore: 65, minInvest: 50,
+    returnRate: 0.105, returns: "15 - 35% / yr", risk: "Moderate - High", riskScore: 65, minInvest: 50,
   },
   {
     id: "bonds", name: "Bonds & Fixed Income", icon: "📜", color: "bg-sky-500",
     desc: "Government and corporate bonds offering predictable, stable returns.",
-    returnRate: 0.045, returns: "3 - 6% / yr", risk: "Low", riskScore: 20, minInvest: 1000,
+    returnRate: 0.045, returns: "7 - 13% / yr", risk: "Low", riskScore: 20, minInvest: 1000,
   },
   {
     id: "etfs", name: "ETFs & Index Funds", icon: "📊", color: "bg-indigo-500",
     desc: "Diversified baskets of assets tracking major indices with lower volatility.",
-    returnRate: 0.075, returns: "5 - 10% / yr", risk: "Low - Moderate", riskScore: 35, minInvest: 100,
+    returnRate: 0.075, returns: "12 - 23% / yr", risk: "Low - Moderate", riskScore: 35, minInvest: 100,
   },
   {
     id: "crypto", name: "Digital Assets", icon: "◈", color: "bg-orange-500",
     desc: "Curated exposure to major cryptocurrencies through managed portfolios.",
-    returnRate: 0.15, returns: "Variable", risk: "High", riskScore: 90, minInvest: 50,
+    returnRate: 0.15, returns: "Variable (typically 30 - 50%+ / yr)", risk: "High", riskScore: 90, minInvest: 50,
   },
   {
     id: "mutual-funds", name: "Mutual Funds", icon: "🗂", color: "bg-rose-500",
     desc: "Professionally managed pooled funds spanning multiple asset classes.",
-    returnRate: 0.07, returns: "5 - 9% / yr", risk: "Moderate", riskScore: 50, minInvest: 250,
+    returnRate: 0.07, returns: "12 - 21% / yr", risk: "Moderate", riskScore: 50, minInvest: 250,
   },
 ]
 
@@ -50,7 +49,14 @@ function Investment() {
     setSuccess(false)
   }
 
-  const handleInvest = () => {
+  const [investing, setInvesting] = useState(false)
+
+  const handleInvest = async () => {
+    if (investing) {
+      console.warn("[Investment] Invest already in progress, ignoring duplicate click")
+      return
+    }
+
     const num = parseFloat(amount)
     if (isNaN(num) || num <= 0) {
       setError("Enter a valid amount.")
@@ -65,10 +71,17 @@ function Investment() {
       return
     }
 
-    invest(selected, num)
-    setSuccess(true)
-    setError("")
-    setTimeout(() => setSelected(null), 1500)
+    setInvesting(true)
+    const ok = await invest(selected, num)
+    setInvesting(false)
+
+    if (ok) {
+      setSuccess(true)
+      setError("")
+      setTimeout(() => setSelected(null), 1500)
+    } else {
+      setError("Investment failed. Please try again.")
+    }
   }
 
   return (
@@ -176,9 +189,10 @@ function Investment() {
                   </button>
                   <button
                     onClick={handleInvest}
-                    className="flex-1 px-5 py-3 rounded-full bg-gold text-navy font-semibold hover:bg-gold-light transition-colors"
+                    disabled={investing}
+                    className="flex-1 px-5 py-3 rounded-full bg-gold text-navy font-semibold hover:bg-gold-light transition-colors disabled:opacity-50"
                   >
-                    Invest Now
+                    {investing ? "Processing..." : "Invest Now"}
                   </button>
                 </div>
               </>

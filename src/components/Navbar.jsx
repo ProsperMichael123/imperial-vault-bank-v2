@@ -5,11 +5,11 @@ function Navbar() {
   const location = useLocation()
   const [isOpen, setIsOpen] = useState(false)
 
-  const navLinks = [
+const navLinks = [
     { label: "Home", href: "/" },
     { label: "Services", href: "/services" },
-    { label: "Markets", href: "#markets" },
-    { label: "Insights", href: "#insights" },
+    { label: "Markets", href: "/markets" },
+    { label: "Insights", href: "/insights" },
   ]
 
   return (

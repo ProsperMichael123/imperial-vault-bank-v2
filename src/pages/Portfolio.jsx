@@ -1,9 +1,11 @@
+import { useState } from 'react'
 import { LineChart, Line, ResponsiveContainer } from 'recharts'
 import DashboardNavbar from '../components/dashboard/DashboardNavbar'
 import { usePortfolio } from '../context/PortfolioContext'
 
 function Portfolio() {
   const { accountBalance, holdings, withdraw } = usePortfolio()
+  const [withdrawingId, setWithdrawingId] = useState(null)
 
   const totalInvested = holdings.reduce((sum, h) => sum + h.invested, 0)
   const totalCurrent = holdings.reduce((sum, h) => sum + h.current, 0)
@@ -102,11 +104,17 @@ function Portfolio() {
                 </div>
 
                 <button
-                  onClick={() => withdraw(h.id, h.current)}
-                  className="px-4 py-2 rounded-full bg-navy text-white/70 text-sm font-medium hover:bg-white/10 hover:text-white transition-colors shrink-0"
+                  onClick={async () => {
+                    if (withdrawingId === h.id) return
+                    setWithdrawingId(h.id)
+                    await withdraw(h.id, h.current)
+                    setWithdrawingId(null)
+                  }}
+                  disabled={withdrawingId === h.id}
+                  className="px-4 py-2 rounded-full bg-navy text-white/70 text-sm font-medium hover:bg-white/10 hover:text-white transition-colors shrink-0 disabled:opacity-50"
                 >
-                  Uninvest
-                </button>                
+                  {withdrawingId === h.id ? "Processing..." : "Uninvest"}
+                </button>              
                 </div>
               )
             })}

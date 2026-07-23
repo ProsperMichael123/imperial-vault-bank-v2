@@ -1,5 +1,6 @@
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
+import AnimatedSection from '../components/AnimatedSection'
 
 const services = [
   {
@@ -49,6 +50,7 @@ function Services() {
       <Navbar />
 
       {/* Hero */}
+      <AnimatedSection>
       <section className="px-4 md:px-8 py-10 text-center">
         <h1 className="text-4xl md:text-5xl font-bold text-navy max-w-2xl mx-auto leading-tight">
           Everything You Need to Grow and Protect Your Wealth
@@ -58,10 +60,12 @@ function Services() {
           brings institutional-grade tools to every investor.
         </p>
       </section>
+      </AnimatedSection>
 
       {/* Alternating service rows */}
       <section className="px-4 md:px-8 py-4 space-y-10">
         {services.map((s) => (
+          <AnimatedSection key={s.title}>
           <div
             key={s.title}
             className={`grid md:grid-cols-2 gap-8 items-center ${s.reverse ? "md:[&>*:first-child]:order-2" : ""}`}
@@ -89,10 +93,12 @@ function Services() {
               <img src={s.image} alt={s.title} className="w-full h-64 object-cover" loading="lazy" />
             </div>
           </div>
+          </AnimatedSection>
         ))}
       </section>
 
       {/* Quick services grid */}
+      <AnimatedSection>
       <section className="px-4 md:px-8 py-10">
         <h2 className="text-2xl md:text-3xl font-bold text-navy text-center mb-8">
           More Ways We Support You
@@ -109,16 +115,19 @@ function Services() {
           ))}
         </div>
       </section>
+      </AnimatedSection>
 
       {/* CTA */}
+      <AnimatedSection>
       <section className="px-4 md:px-8 py-12 text-center">
         <h2 className="text-3xl md:text-4xl font-bold text-navy max-w-lg mx-auto">
           Ready to put your money to work?
         </h2>
-        <button className="mt-5 px-8 py-4 rounded-full bg-gold text-navy font-semibold hover:bg-gold-light transition-colors">
+       <button className="mt-5 px-8 py-4 rounded-full bg-gold text-navy font-semibold hover:bg-gold-light transition-colors">
           Open an Account
         </button>
       </section>
+      </AnimatedSection>
 
       <Footer />
     </div>

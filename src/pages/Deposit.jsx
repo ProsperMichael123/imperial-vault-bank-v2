@@ -55,11 +55,11 @@ function Deposit() {
     setTimeout(() => setCopied(false), 2000)
   }
 
-  const handleConfirmDeposit = () => {
+  const handleConfirmDeposit = async () => {
     const num = parseFloat(amount)
     if (isNaN(num) || num <= 0) return
 
-    addTransaction({
+    await addTransaction({
       type: "Deposit",
       method: `${selectedCoin.id}${selectedCoin.networks.length > 1 ? ` (${selectedNetwork.id})` : ""}`,
       amount: num,

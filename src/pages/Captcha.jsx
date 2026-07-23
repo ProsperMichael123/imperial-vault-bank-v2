@@ -32,7 +32,7 @@ function Captcha() {
     if (input.trim().toUpperCase() === captchaText) {
       setVerified(true)
       setError("")
-      setTimeout(() => navigate('/'), 1200)
+      setTimeout(() => navigate('/dashboard'), 1200)
     } else {
       setError("That doesn't match. Try again.")
       refreshCaptcha()

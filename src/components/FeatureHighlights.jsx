@@ -18,7 +18,7 @@ function FeatureHighlights() {
             </p>
           </div>
           <a
-            href="#services"
+            href="services"
             className="relative z-10 mt-6 inline-flex items-center gap-2 text-navy font-medium hover:gap-3 transition-all"
           >
             Read More <span>→</span>
@@ -38,7 +38,7 @@ function FeatureHighlights() {
             </p>
           </div>
           <a
-            href="#insights"
+            href="insights"
             className="relative z-10 mt-6 inline-flex items-center gap-2 text-navy font-medium hover:gap-3 transition-all"
           >
             Read More <span>→</span>

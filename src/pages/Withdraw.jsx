@@ -20,7 +20,7 @@ function Withdraw() {
   const [error, setError] = useState("")
   const [success, setSuccess] = useState(false)
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
     const num = parseFloat(amount)
 
@@ -41,7 +41,7 @@ function Withdraw() {
       return
     }
 
-    addTransaction({
+   await addTransaction({
       type: "Withdrawal",
       method: method === "crypto" ? `${crypto}` : "Bank Transfer",
       amount: num,

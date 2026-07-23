@@ -95,23 +95,6 @@ function Activity() {
                 <span className={`px-3 py-1 rounded-full text-xs font-medium ${statusStyles[t.status]}`}>
                   {t.status}
                 </span>
-
-                {t.status === "Pending" && (
-                  <div className="flex items-center gap-2">
-                    <button
-                      onClick={() => updateTransactionStatus(t.id, "Successful")}
-                      className="px-3 py-1.5 rounded-full bg-emerald-400/20 text-emerald-400 text-xs font-medium hover:bg-emerald-400/30 transition-colors"
-                    >
-                      Mark Successful
-                    </button>
-                    <button
-                      onClick={() => updateTransactionStatus(t.id, "Unsuccessful")}
-                      className="px-3 py-1.5 rounded-full bg-red-400/20 text-red-400 text-xs font-medium hover:bg-red-400/30 transition-colors"
-                    >
-                      Mark Failed
-                    </button>
-                  </div>
-                )}
               </div>
             ))
           )}

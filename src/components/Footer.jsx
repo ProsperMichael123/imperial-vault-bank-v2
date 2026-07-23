@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom'
+
 function Footer() {
   return (
     <footer className="bg-navy rounded-t-[2.5rem] px-8 md:px-16 py-16 mt-8">
@@ -21,12 +23,13 @@ function Footer() {
           </ul>
         </div>
 
-        {/* Company */}
+       {/* Company */}
         <div>
           <p className="text-white font-semibold mb-4">Company</p>
           <ul className="space-y-3 text-white/50 text-sm">
             <li><a href="#" className="hover:text-gold transition-colors">About</a></li>
             <li><a href="#" className="hover:text-gold transition-colors">Careers</a></li>
+            <li><Link to="/coming-soon" className="hover:text-gold transition-colors">Coming Soon</Link></li>
             <li><a href="#" className="hover:text-gold transition-colors">Privacy</a></li>
             <li><a href="#" className="hover:text-gold transition-colors">Terms</a></li>
           </ul>
